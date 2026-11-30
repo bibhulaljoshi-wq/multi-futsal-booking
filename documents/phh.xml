@@ -1,0 +1,218 @@
+<mxfile version="24.0.0">
+  <diagram id="physical-dfd" name="Physical DFD">
+    <mxGraphModel dx="1242" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- EXTERNAL ENTITIES (Squares) -->
+        <mxCell id="E_User" value="User&#xa;(Browser / Mobile App)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="80" y="320" width="140" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="E_Admin" value="Admin&#xa;(Dashboard UI)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="140" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="E_Gateway" value="Payment Gateway&#xa;(Khalti / eSewa)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="880" y="640" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- DATA STORE (Standard DFD Open Rectangle) -->
+        <mxCell id="Database" value="&#xa;D1 : MySQL Database&#xa;(users, admins, courts, bookings,&#xa;payments, coupons)" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;align=center;verticalAlign=middle;spacingTop=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="300" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="DbLine" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#d6b656;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="490" y="420" as="sourcePoint" />
+            <mxPoint x="490" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- PROCESSES (Rounded Rectangles) -->
+        <mxCell id="P1" value="1.0&#xa;User &amp; Admin&#xa;Auth / Management&#xa;(login.php, register.php)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=20;verticalAlign=bottom;spacingBottom=15;" vertex="1" parent="1">
+          <mxGeometry x="480" y="80" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="P1_line" value="" style="endArrow=none;html=1;strokeColor=#6c8ebf;" edge="1" parent="P1">
+           <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="25" as="sourcePoint"/><mxPoint x="180" y="25" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        
+        <mxCell id="P2" value="2.0&#xa;Court Management&#xa;(court_details.php, add_court.php)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=20;verticalAlign=bottom;spacingBottom=15;" vertex="1" parent="1">
+          <mxGeometry x="860" y="80" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="P2_line" value="" style="endArrow=none;html=1;strokeColor=#6c8ebf;" edge="1" parent="P2">
+           <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="25" as="sourcePoint"/><mxPoint x="180" y="25" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        
+        <mxCell id="P3" value="3.0&#xa;Booking Module&#xa;(book.php, dynamic_pricing)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=20;verticalAlign=bottom;spacingBottom=15;" vertex="1" parent="1">
+          <mxGeometry x="860" y="315" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="P3_line" value="" style="endArrow=none;html=1;strokeColor=#6c8ebf;" edge="1" parent="P3">
+           <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="25" as="sourcePoint"/><mxPoint x="180" y="25" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="P4" value="4.0&#xa;Coupon Module&#xa;(apply_coupon.php)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=20;verticalAlign=bottom;spacingBottom=15;" vertex="1" parent="1">
+          <mxGeometry x="860" y="480" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="P4_line" value="" style="endArrow=none;html=1;strokeColor=#6c8ebf;" edge="1" parent="P4">
+           <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="25" as="sourcePoint"/><mxPoint x="180" y="25" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="P5" value="5.0&#xa;Payment Module&#xa;(verify_payment.php)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=20;verticalAlign=bottom;spacingBottom=15;" vertex="1" parent="1">
+          <mxGeometry x="480" y="635" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="P5_line" value="" style="endArrow=none;html=1;strokeColor=#6c8ebf;" edge="1" parent="P5">
+           <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="25" as="sourcePoint"/><mxPoint x="180" y="25" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- DATA FLOWS (Edges) -->
+        
+        <!-- User to P1 -->
+        <mxCell id="F_U_P1" value="Login/Reg&#xa;Credentials" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.25;entryX=0;entryY=0.5;labelBackgroundColor=none;" edge="1" parent="1" source="E_User" target="P1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- P1 to User -->
+        <mxCell id="F_P1_U" value="Auth Token /&#xa;Dashboard Data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0;exitY=0.75;entryX=1;entryY=0.75;labelBackgroundColor=none;" edge="1" parent="1" source="P1" target="E_User">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Admin to P1 -->
+        <mxCell id="F_A_P1" value="Admin&#xa;Credentials" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.25;entryX=0;entryY=0.25;labelBackgroundColor=none;" edge="1" parent="1" source="E_Admin" target="P1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- P1 to Admin -->
+        <mxCell id="F_P1_A" value="Auth Token /&#xa;Admin Profile" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.75;labelBackgroundColor=none;" edge="1" parent="1" source="P1" target="E_Admin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- P1 to DB -->
+        <mxCell id="F_P1_DB" value="Store/Retrieve&#xa;Profile Records" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;startFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=none;" edge="1" parent="1" source="P1" target="Database">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Admin to P2 -->
+        <mxCell id="F_A_P2" value="New Court Data / Updates" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0;entryX=0;entryY=0.25;labelBackgroundColor=none;" edge="1" parent="1" source="E_Admin" target="P2">
+          <mxGeometry relative="1" as="geometry">
+             <Array as="points"><mxPoint x="800" y="80" /><mxPoint x="800" y="103" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P2 to Admin -->
+        <mxCell id="F_P2_A" value="Success Status" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.25;labelBackgroundColor=none;" edge="1" parent="1" source="P2" target="E_Admin">
+          <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="780" y="125" /><mxPoint x="780" y="100" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- User to P2 -->
+        <mxCell id="F_U_P2" value="View Court&#xa;Query" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.25;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=none;" edge="1" parent="1" source="E_User" target="P2">
+           <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                 <mxPoint x="115" y="50" />
+                 <mxPoint x="950" y="50" />
+              </Array>
+           </mxGeometry>
+        </mxCell>
+
+        <!-- P2 to User -->
+        <mxCell id="F_P2_U" value="Court Specifics &amp;&#xa;Availability" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.75;exitY=0;entryX=0;entryY=0.25;labelBackgroundColor=none;" edge="1" parent="1" source="P2" target="E_User">
+           <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                 <mxPoint x="995" y="30" />
+                 <mxPoint x="40" y="30" />
+                 <mxPoint x="40" y="340" />
+              </Array>
+           </mxGeometry>
+        </mxCell>
+
+        <!-- P2 to DB -->
+        <mxCell id="F_P2_DB" value="Store/Retrieve&#xa;Court Data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;startFill=1;exitX=0;exitY=0.75;entryX=1;entryY=0.25;labelBackgroundColor=none;" edge="1" parent="1" source="P2" target="Database">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- User to P3 -->
+        <mxCell id="F_U_P3" value="Selected Court,&#xa;Slot &amp; Date" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.25;labelBackgroundColor=none;" edge="1" parent="1" source="E_User" target="P3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Admin to P3 -->
+        <mxCell id="F_A_P3" value="Manage Bookings&#xa;Query" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.75;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=none;" edge="1" parent="1" source="E_Admin" target="P3">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- P3 to User -->
+        <mxCell id="F_P3_U" value="Pending Booking Status&#xa;&amp; Amount" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0;exitY=0.75;entryX=1;entryY=0.85;labelBackgroundColor=none;" edge="1" parent="1" source="P3" target="E_User">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- P3 to DB -->
+        <mxCell id="F_P3_DB" value="Save/Query&#xa;Bookings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;startFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;labelBackgroundColor=none;" edge="1" parent="1" source="P3" target="Database">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- User to P4 -->
+        <mxCell id="F_U_P4" value="Coupon Code" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.75;exitY=1;entryX=0;entryY=0.25;labelBackgroundColor=none;" edge="1" parent="1" source="E_User" target="P4">
+           <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="185" y="503" /></Array>
+           </mxGeometry>
+        </mxCell>
+
+        <!-- P4 to User -->
+        <mxCell id="F_P4_U" value="Discount Applied Status" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0;exitY=0.75;entryX=0.5;entryY=1;labelBackgroundColor=none;" edge="1" parent="1" source="P4" target="E_User">
+           <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="150" y="548" /></Array>
+           </mxGeometry>
+        </mxCell>
+
+        <!-- P4 to DB -->
+        <mxCell id="F_P4_DB" value="Validate &amp;&#xa;Update Uses" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;startFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.75;labelBackgroundColor=none;" edge="1" parent="1" source="P4" target="Database">
+           <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="750" y="525" /><mxPoint x="750" y="390" /></Array>
+           </mxGeometry>
+        </mxCell>
+
+        <!-- P4 to P5 -->
+        <mxCell id="F_P4_P5" value="Calculated&#xa;Total Amount" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.25;labelBackgroundColor=none;" edge="1" parent="1" source="P4" target="P5">
+            <mxGeometry relative="1" as="geometry">
+                <Array as="points"><mxPoint x="950" y="658" /></Array>
+            </geometry>
+        </mxCell>
+
+        <!-- User to P5 -->
+        <mxCell id="F_U_P5" value="Confirm Payment Req" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.25;exitY=1;entryX=0;entryY=0.5;labelBackgroundColor=none;" edge="1" parent="1" source="E_User" target="P5">
+           <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="115" y="680" /></Array>
+           </mxGeometry>
+        </mxCell>
+
+        <!-- P5 to User -->
+        <mxCell id="F_P5_U" value="Payment Digital Receipt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0;exitY=0.75;entryX=0;entryY=0.75;labelBackgroundColor=none;" edge="1" parent="1" source="P5" target="E_User">
+           <mxGeometry relative="1" as="geometry">
+             <Array as="points">
+                <mxPoint x="40" y="703" />
+                <mxPoint x="40" y="380" />
+             </Array>
+           </mxGeometry>
+        </mxCell>
+
+        <!-- P5 to DB -->
+        <mxCell id="F_P5_DB" value="Finalize Payment &amp;&#xa;Booking Status" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=none;" edge="1" parent="1" source="P5" target="Database">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- P5 to Gateway -->
+        <mxCell id="F_P5_G" value="API Payment Intent &amp; Amount" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.25;labelBackgroundColor=none;" edge="1" parent="1" source="P5" target="E_Gateway">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Gateway to P5 -->
+        <mxCell id="F_G_P5" value="API Success Token" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0;exitY=0.75;entryX=1;entryY=0.75;labelBackgroundColor=none;" edge="1" parent="1" source="E_Gateway" target="P5">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
