@@ -285,7 +285,7 @@ new Chart(ctx, {
             {
                 label: 'Revenue (Rs.)',
                 data: <?= json_encode(array_map(fn($r) => (float)$r['rev'], $trendRows)) ?>,
-                backgroundColor: 'rgba(35, 139, 87, 0.78)',
+                backgroundColor: 'rgba(111, 78, 55, 0.84)',
                 borderRadius: 6,
                 yAxisID: 'y'
             },
@@ -293,8 +293,8 @@ new Chart(ctx, {
                 label: 'Confirmed Bookings',
                 type: 'line',
                 data: <?= json_encode(array_map(fn($r) => (int)$r['booking_cnt'], $trendRows)) ?>,
-                borderColor: '#F4B942',
-                backgroundColor: '#F4B942',
+                borderColor: '#D49B42',
+                backgroundColor: '#D49B42',
                 tension: 0.3,
                 yAxisID: 'y1'
             }

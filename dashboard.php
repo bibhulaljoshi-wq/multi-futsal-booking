@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/init.php';
 require_once __DIR__ . '/includes/booking_service.php';
+require_once __DIR__ . '/includes/futsal_repository.php';
 require_once __DIR__ . '/includes/recommendations.php';
 require_once __DIR__ . '/includes/layout.php';
 
@@ -118,9 +119,10 @@ $prefStmt->execute([$userId]);
 $prefs = $prefStmt->fetch() ?: [];
 $prefFacilities = parse_facilities($prefs['preferred_facilities'] ?? '');
 
+$areas = fetch_distinct_areas($pdo);
 $recommendations = get_personalized_recommendations($pdo, $userId, [], 3);
 
-render_head('Customer Dashboard');
+render_head('Customer Dashboard', '', true);
 render_navbar('dashboard');
 ?>
 <main class="container" style="padding-bottom:3.5rem;">
@@ -129,7 +131,8 @@ render_navbar('dashboard');
             <h1>Welcome, <?= e($user['name']) ?></h1>
             <p class="text-muted">Manage your upcoming matches, FCFS holds, favorites, loyalty points, and personalized preferences.</p>
         </div>
-        <div style="display:flex; gap:0.5rem;">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="triggerDashboardNearest()"><i class="fa-solid fa-location-crosshairs"></i> Find Nearest Futsal</button>
             <a href="profile.php" class="btn btn-outline btn-sm"><i class="fa-solid fa-user-gear"></i> Profile</a>
             <a href="book.php" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Book New Slot</a>
         </div>
@@ -155,6 +158,43 @@ render_navbar('dashboard');
             <div><div class="kpi-label">Loyalty Points</div><div class="kpi-value"><?= (int)$user['loyalty_points'] ?></div></div>
         </div>
     </div>
+
+    <!-- Find Nearest Futsal & Shortest Path Interactive Map -->
+    <section class="surface-card nearest-finder-card" id="nearestFutsalSection">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem; margin-bottom:0.85rem;">
+            <div>
+                <h2 style="font-size:1.35rem;"><i class="fa-solid fa-route" style="color:var(--primary);"></i> Find Nearest Futsal &amp; Shortest Path</h2>
+                <p class="text-muted" id="dashGeoStatus" style="font-size:0.9rem;">Allow your browser location to plot the shortest path to the closest futsal on the map. Click any futsal to preview its own path.</p>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="btn btn-primary btn-sm" id="dashFindNearestBtn" onclick="findNearestWithPermission()">
+                    <i class="fa-solid fa-location-crosshairs"></i> Find Nearest Futsal
+                </button>
+                <select id="dashFallbackArea" class="form-control" style="width:auto; padding:0.42rem 0.75rem; font-size:0.85rem;" onchange="applyDashFallback(this)">
+                    <option value="">Or pick fallback area...</option>
+                    <?php foreach ($areas as $ar): ?>
+                        <option value="<?= e($ar['lat']) ?>,<?= e($ar['lng']) ?>"><?= e($ar['area']) ?>, <?= e($ar['city']) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        </div>
+
+        <div id="dashNearestMapWrap" style="display:none;">
+            <div id="dashRouteSummary" class="route-summary-bar">
+                <span>Calculating shortest path...</span>
+            </div>
+
+            <div id="dashNearestMap" class="map-box" style="height:430px;"></div>
+
+            <div style="margin-top:1.25rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                    <h3 style="font-size:1.12rem;">Nearest Futsals Ranked by Distance</h3>
+                    <small class="text-muted">Click any futsal card below (or any map pin) to show its own path</small>
+                </div>
+                <div id="dashNearestList" class="nearest-list-grid"></div>
+            </div>
+        </div>
+    </section>
 
     <?php if (!empty($assignedCoupons)): ?>
         <div class="alert alert-success" style="justify-content:space-between; flex-wrap:wrap;">
@@ -362,12 +402,263 @@ render_navbar('dashboard');
         </div>
     </div>
 </main>
+<script src="assets/js/location.js"></script>
 <script>
 function switchDashTab(key, btn) {
     document.querySelectorAll('.dash-tab-pane').forEach(p => p.style.display = 'none');
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + key).style.display = 'block';
     btn.classList.add('active');
+}
+
+function escHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+}
+
+let dashMap = null;
+let dashMarkersLayer = null;
+let dashRouteLayer = null;
+let dashUserCoords = null;
+let dashNearestFutsals = [];
+let dashMarkersById = {};
+let dashSelectedFutsalId = null;
+let dashRouteAbort = null;
+
+function triggerDashboardNearest() {
+    document.getElementById('nearestFutsalSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    findNearestWithPermission();
+}
+
+function findNearestWithPermission() {
+    const statusEl = document.getElementById('dashGeoStatus');
+    const btn = document.getElementById('dashFindNearestBtn');
+    statusEl.textContent = 'Requesting location permission from your browser...';
+    btn.disabled = true;
+
+    requestBrowserLocation(
+        loc => {
+            btn.disabled = false;
+            loadNearestMapAndRoutes(loc.lat, loc.lng, loc.label);
+        },
+        err => {
+            btn.disabled = false;
+            statusEl.innerHTML = `<span class="text-danger">${escHtml(err)}</span>`;
+        }
+    );
+}
+
+function applyDashFallback(sel) {
+    if (!sel.value) return;
+    const [lat, lng] = sel.value.split(',').map(Number);
+    const label = sel.options[sel.selectedIndex].text;
+    saveUserLocation(lat, lng, label);
+    loadNearestMapAndRoutes(lat, lng, label);
+}
+
+async function loadNearestMapAndRoutes(userLat, userLng, label) {
+    dashUserCoords = { lat: Number(userLat), lng: Number(userLng), label: label || 'Your Location' };
+    const statusEl = document.getElementById('dashGeoStatus');
+    statusEl.innerHTML = `Showing nearest futsals &amp; paths from <strong>${escHtml(dashUserCoords.label)}</strong> (${dashUserCoords.lat.toFixed(4)}, ${dashUserCoords.lng.toFixed(4)})`;
+
+    const res = await fetch(`api/futsals.php?lat=${dashUserCoords.lat}&lng=${dashUserCoords.lng}&sort=nearest`);
+    const data = await res.json();
+    if (!data.ok || !Array.isArray(data.futsals) || !data.futsals.length) {
+        statusEl.textContent = 'No approved futsals found nearby right now.';
+        return;
+    }
+
+    dashNearestFutsals = data.futsals;
+    document.getElementById('dashNearestMapWrap').style.display = 'block';
+
+    if (!dashMap) {
+        dashMap = L.map('dashNearestMap').setView([dashUserCoords.lat, dashUserCoords.lng], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(dashMap);
+        dashMarkersLayer = L.layerGroup().addTo(dashMap);
+        dashRouteLayer = L.layerGroup().addTo(dashMap);
+    } else {
+        dashMarkersLayer.clearLayers();
+        dashRouteLayer.clearLayers();
+    }
+
+    setTimeout(() => dashMap.invalidateSize(), 100);
+
+    // Plot user location marker
+    const userIcon = L.divIcon({
+        className: '',
+        html: '<div class="user-pin-marker" title="Your Location"><i class="fa-solid fa-person"></i></div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+    });
+    L.marker([dashUserCoords.lat, dashUserCoords.lng], { icon: userIcon, zIndexOffset: 900 })
+        .addTo(dashMarkersLayer)
+        .bindPopup(`<strong>${escHtml(dashUserCoords.label)}</strong><br><small>Starting Point</small>`);
+
+    // Plot all approved futsals ordered by Haversine shortest distance
+    dashMarkersById = {};
+    dashNearestFutsals.forEach((f, idx) => {
+        const fid = Number(f.id);
+        const fLat = Number(f.latitude);
+        const fLng = Number(f.longitude);
+        const icon = createFutsalMarkerIcon(idx + 1, f.name, false);
+        const marker = L.marker([fLat, fLng], { icon }).addTo(dashMarkersLayer);
+        marker.bindPopup(`
+            <div style="min-width:195px;">
+                <strong>#${idx + 1} ${escHtml(f.name)}</strong><br>
+                <small>${escHtml(f.area)}, ${escHtml(f.city)}</small><br>
+                <strong style="color:#6F4E37;">${f.distance_km} km away &bull; From Rs. ${Math.round(f.min_price)}/hr</strong><br>
+                <div style="margin-top:6px;display:flex;gap:8px;">
+                    <a href="futsal_details.php?id=${fid}" style="color:#6F4E37;font-weight:700;">Details</a> &bull;
+                    <a href="book.php?futsal_id=${fid}" style="color:#6F4E37;font-weight:700;">Book Now</a>
+                </div>
+            </div>
+        `);
+        marker.on('click', () => selectDashboardFutsalPath(fid, false, false));
+        dashMarkersById[fid] = { marker, rank: idx + 1, futsal: f };
+    });
+
+    renderDashNearestCards();
+    // Automatically show path to the #1 shortest nearest futsal
+    await selectDashboardFutsalPath(Number(dashNearestFutsals[0].id), true, false);
+}
+
+function createFutsalMarkerIcon(rank, name, isSelected) {
+    const cls = isSelected ? 'futsal-pin-marker selected-pin' : 'futsal-pin-marker';
+    const shortName = name.length > 16 ? name.slice(0, 15) + '…' : name;
+    return L.divIcon({
+        className: '',
+        html: `<div class="${cls}">#${rank} ${escHtml(shortName)}</div>`,
+        iconSize: null,
+        iconAnchor: [45, 14]
+    });
+}
+
+function renderDashNearestCards() {
+    const listEl = document.getElementById('dashNearestList');
+    listEl.innerHTML = dashNearestFutsals.map((f, idx) => {
+        const fid = Number(f.id);
+        const isActive = fid === dashSelectedFutsalId;
+        const ratingTxt = Number(f.review_count) > 0 ? Number(f.avg_rating).toFixed(1) : 'New';
+        return `
+            <article class="nearest-item-card ${isActive ? 'active-route' : ''}" data-fid="${fid}" onclick="selectDashboardFutsalPath(${fid}, true, true)">
+                <div class="nearest-item-thumb">
+                    <img src="${escHtml(f.cover_url)}" alt="${escHtml(f.name)}" onerror="this.src='assets/images/fallback-futsal.jpg'">
+                    <span class="rank-pill">${idx === 0 ? '#1 Shortest' : '#' + (idx + 1)}</span>
+                    <span class="dist-pill"><i class="fa-solid fa-route"></i> ${f.distance_km} km</span>
+                </div>
+                <div class="futsal-body" style="padding:0.95rem;">
+                    <div class="futsal-title-row">
+                        <h4 class="futsal-title" style="font-size:1rem;">${escHtml(f.name)}</h4>
+                        <span class="rating-pill"><i class="fa-solid fa-star"></i> ${ratingTxt}</span>
+                    </div>
+                    <div class="futsal-meta">
+                        <span><i class="fa-solid fa-location-dot"></i> ${escHtml(f.area)}, ${escHtml(f.city)}</span>
+                        <span>${escHtml(f.surface_type)}</span>
+                    </div>
+                    <div class="futsal-footer" style="padding-top:0.65rem;">
+                        <div class="price-tag"><strong>Rs. ${Math.round(f.min_price)}</strong><span>/hr</span></div>
+                        <div style="display:flex; gap:0.35rem;">
+                            <button type="button" class="btn ${isActive ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="event.stopPropagation(); selectDashboardFutsalPath(${fid}, true, true)">
+                                <i class="fa-solid fa-route"></i> ${isActive ? 'Active Path' : 'Show Path'}
+                            </button>
+                            <a href="book.php?futsal_id=${fid}" class="btn btn-secondary btn-sm" onclick="event.stopPropagation()">Book</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+async function selectDashboardFutsalPath(futsalId, openPopup = false, scrollToMap = false) {
+    if (!dashUserCoords || !dashMap) return;
+    const entry = dashMarkersById[Number(futsalId)];
+    if (!entry) return;
+
+    dashSelectedFutsalId = Number(futsalId);
+    const f = entry.futsal;
+    const fLat = Number(f.latitude);
+    const fLng = Number(f.longitude);
+
+    // Update marker highlight states
+    Object.keys(dashMarkersById).forEach(k => {
+        const item = dashMarkersById[k];
+        item.marker.setIcon(createFutsalMarkerIcon(item.rank, item.futsal.name, Number(k) === dashSelectedFutsalId));
+    });
+
+    renderDashNearestCards();
+    if (scrollToMap) {
+        document.getElementById('dashRouteSummary').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    if (openPopup) {
+        entry.marker.openPopup();
+    }
+
+    // Cancel any previous in-flight route request
+    if (dashRouteAbort) dashRouteAbort.abort();
+    dashRouteAbort = new AbortController();
+
+    // Draw instant dashed Haversine line immediately, then upgrade to OSRM road route if available
+    dashRouteLayer.clearLayers();
+    const directLine = L.polyline([[dashUserCoords.lat, dashUserCoords.lng], [fLat, fLng]], {
+        color: '#6F4E37',
+        weight: 4,
+        opacity: 0.75,
+        dashArray: '8, 8'
+    }).addTo(dashRouteLayer);
+    dashMap.fitBounds(directLine.getBounds(), { padding: [55, 55] });
+
+    const sumEl = document.getElementById('dashRouteSummary');
+    sumEl.innerHTML = `
+        <div>
+            <strong><i class="fa-solid fa-route"></i> Path to #${entry.rank} ${escHtml(f.name)}</strong>
+            <span class="text-muted"> &bull; Straight distance: <strong>${f.distance_km} km</strong> (finding road route...)</span>
+        </div>
+        <div style="display:flex; gap:0.4rem;">
+            <a href="https://www.google.com/maps/dir/?api=1&origin=${dashUserCoords.lat},${dashUserCoords.lng}&destination=${fLat},${fLng}" target="_blank" class="btn btn-outline btn-sm">Google Maps</a>
+            <a href="book.php?futsal_id=${dashSelectedFutsalId}" class="btn btn-primary btn-sm">Book Court</a>
+        </div>
+    `;
+
+    const routeData = await fetchShortestRoute(dashUserCoords.lat, dashUserCoords.lng, fLat, fLng, dashRouteAbort.signal);
+    if (dashSelectedFutsalId !== Number(futsalId)) return;
+
+    dashRouteLayer.clearLayers();
+    // Cream outer casing + Rich Brown route path for sharp visibility over map tiles
+    L.polyline(routeData.coords, {
+        color: '#FFFDF9',
+        weight: 8,
+        opacity: 0.9
+    }).addTo(dashRouteLayer);
+
+    const activeLine = L.polyline(routeData.coords, {
+        color: '#6F4E37',
+        weight: 5,
+        opacity: 0.95,
+        dashArray: routeData.mode === 'direct' ? '8, 8' : null
+    }).addTo(dashRouteLayer);
+
+    dashMap.fitBounds(activeLine.getBounds(), { padding: [55, 55] });
+
+    const routeDetailTxt = routeData.mode === 'road'
+        ? `Road path: <strong>${routeData.distanceKm} km</strong> (~${routeData.durationMin} min drive) &bull; Direct: ${f.distance_km} km`
+        : `Shortest direct path: <strong>${f.distance_km} km</strong>`;
+
+    sumEl.innerHTML = `
+        <div>
+            <strong><i class="fa-solid fa-route"></i> Active Path &rarr; #${entry.rank} ${escHtml(f.name)}</strong>
+            <span class="text-muted"> &bull; ${routeDetailTxt}</span>
+        </div>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <a href="futsal_details.php?id=${dashSelectedFutsalId}" class="btn btn-outline btn-sm">View Venue</a>
+            <a href="https://www.google.com/maps/dir/?api=1&origin=${dashUserCoords.lat},${dashUserCoords.lng}&destination=${fLat},${fLng}" target="_blank" class="btn btn-outline btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Navigate</a>
+            <a href="book.php?futsal_id=${dashSelectedFutsalId}" class="btn btn-primary btn-sm">Book Slot</a>
+        </div>
+    `;
 }
 </script>
 <?php render_footer(); ?>

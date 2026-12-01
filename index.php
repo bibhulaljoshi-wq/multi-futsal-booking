@@ -317,9 +317,9 @@ HOME_VENUES.forEach(v => {
             <img src="${v.cover}" alt="${v.name}" style="width:100%;height:95px;object-fit:cover;border-radius:6px;margin-bottom:6px;">
             <strong>${v.name}</strong><br>
             <small>${v.area}, ${v.city}</small><br>
-            <strong style="color:#238B57;">From Rs. ${v.min_price}/hr</strong> (${v.court_count} courts)<br>
+            <strong style="color:#6F4E37;">From Rs. ${v.min_price}/hr</strong> (${v.court_count} courts)<br>
             <div style="margin-top:6px;display:flex;gap:6px;">
-                <a href="futsal_details.php?id=${v.id}" style="color:#238B57;font-weight:700;">Details</a> &bull;
+                <a href="futsal_details.php?id=${v.id}" style="color:#6F4E37;font-weight:700;">Details</a> &bull;
                 <a href="https://www.google.com/maps/dir/?api=1&destination=${v.lat},${v.lng}" target="_blank">Navigate</a>
             </div>
         </div>

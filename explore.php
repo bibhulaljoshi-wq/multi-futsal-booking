@@ -223,7 +223,7 @@ function toggleExploreView() {
                 <div style="min-width:190px;">
                     <img src="${v.cover}" style="width:100%;height:85px;object-fit:cover;border-radius:6px;margin-bottom:5px;">
                     <strong>${v.name}</strong><br><small>${v.area}, ${v.city}</small>${distTxt}<br>
-                    <strong style="color:#238B57;">From Rs. ${v.min_price}/hr</strong><br>
+                    <strong style="color:#6F4E37;">From Rs. ${v.min_price}/hr</strong><br>
                     <a href="futsal_details.php?id=${v.id}">View Courts</a> &bull;
                     <a href="https://www.google.com/maps/dir/?api=1&destination=${v.lat},${v.lng}" target="_blank">Directions</a>
                 </div>

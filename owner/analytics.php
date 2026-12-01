@@ -243,10 +243,10 @@ new Chart(document.getElementById('rfDemandChart'), {
             data: <?= json_encode(array_column($demandPrediction['hourly_summary'], 'expected_bookings')) ?>,
             backgroundColor: <?= json_encode(array_map(function ($r) {
                 return match ($r['demand_level']) {
-                    'Peak' => '#238B57',
-                    'High' => '#299D63',
-                    'Medium' => '#F4B942',
-                    default => '#cbd8cf'
+                    'Peak' => '#6F4E37',
+                    'High' => '#8C6549',
+                    'Medium' => '#D49B42',
+                    default => '#DDD1C4'
                 };
             }, $demandPrediction['hourly_summary'])) ?>,
             borderRadius: 5
@@ -266,8 +266,8 @@ if (histHoursCanvas) {
             datasets: [{
                 label: 'Historical Paid Bookings',
                 data: <?= json_encode(array_map(fn($r) => (int)$r['cnt'], $histHours)) ?>,
-                borderColor: '#238B57',
-                backgroundColor: 'rgba(35, 139, 87, 0.12)',
+                borderColor: '#6F4E37',
+                backgroundColor: 'rgba(111, 78, 55, 0.14)',
                 fill: true,
                 tension: 0.3
             }]
@@ -285,7 +285,7 @@ new Chart(document.getElementById('histDailyChart'), {
         datasets: [{
             label: 'Paid Bookings per Day',
             data: <?= json_encode(array_map(fn($r) => (int)$r['cnt'], $histDates)) ?>,
-            backgroundColor: '#299D63',
+            backgroundColor: '#8C6549',
             borderRadius: 4
         }]
     },
@@ -300,7 +300,7 @@ new Chart(document.getElementById('kmeansChart'), {
         labels: <?= json_encode(array_keys($segmentsRes['segment_counts'])) ?>,
         datasets: [{
             data: <?= json_encode(array_values($segmentsRes['segment_counts'])) ?>,
-            backgroundColor: ['#238B57', '#F4B942', '#4F7762', '#8FA89B', '#E45B5B']
+            backgroundColor: ['#6F4E37', '#D49B42', '#9B7658', '#C6B39F', '#C94A4A']
         }]
     },
     options: { responsive: true }

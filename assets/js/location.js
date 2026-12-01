@@ -1,5 +1,5 @@
 /**
- * Browser Geolocation & Client-Side Haversine Helpers
+ * Browser Geolocation, Client-Side Haversine Helpers, & Route Geometry Loader
  */
 window.USER_COORDS = null;
 
@@ -54,6 +54,46 @@ function requestBrowserLocation(onSuccess, onError) {
         },
         { enableHighAccuracy: true, timeout: 8000, maximumAge: 300000 }
     );
+}
+
+/**
+ * Fetches shortest road route via OSRM GeoJSON API, with automatic Haversine straight-line fallback.
+ */
+async function fetchShortestRoute(fromLat, fromLng, toLat, toLng, signal = null) {
+    const directKm = haversineKm(fromLat, fromLng, toLat, toLng);
+    const fallback = {
+        coords: [[fromLat, fromLng], [toLat, toLng]],
+        distanceKm: directKm,
+        durationMin: null,
+        mode: 'direct'
+    };
+
+    try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${fromLng},${fromLat};${toLng},${toLat}?overview=full&geometries=geojson`;
+        const timerCtrl = new AbortController();
+        const tid = setTimeout(() => timerCtrl.abort(), 3500);
+        if (signal) {
+            signal.addEventListener('abort', () => timerCtrl.abort(), { once: true });
+        }
+        const res = await fetch(url, { signal: timerCtrl.signal });
+        clearTimeout(tid);
+        if (!res.ok) return fallback;
+
+        const data = await res.json();
+        const route = data.routes && data.routes[0];
+        if (!route || !route.geometry || !Array.isArray(route.geometry.coordinates) || !route.geometry.coordinates.length) {
+            return fallback;
+        }
+        const latLngCoords = route.geometry.coordinates.map(pt => [pt[1], pt[0]]);
+        return {
+            coords: latLngCoords,
+            distanceKm: Math.round((route.distance / 1000) * 100) / 100,
+            durationMin: Math.max(1, Math.round(route.duration / 60)),
+            mode: 'road'
+        };
+    } catch (e) {
+        return fallback;
+    }
 }
 
 getSavedLocation();

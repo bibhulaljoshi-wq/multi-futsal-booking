@@ -182,7 +182,7 @@ new Chart(document.getElementById('adminRfChart'), {
         datasets: [{
             label: 'Expected Hourly Bookings',
             data: <?= json_encode(array_column($demandPrediction['hourly_summary'], 'expected_bookings')) ?>,
-            backgroundColor: '#238B57',
+            backgroundColor: '#6F4E37',
             borderRadius: 5
         }]
     },
@@ -197,7 +197,7 @@ new Chart(document.getElementById('adminKmeansChart'), {
         labels: <?= json_encode(array_keys($segmentsRes['segment_counts'])) ?>,
         datasets: [{
             data: <?= json_encode(array_values($segmentsRes['segment_counts'])) ?>,
-            backgroundColor: ['#238B57', '#F4B942', '#4F7762', '#8FA89B', '#E45B5B']
+            backgroundColor: ['#6F4E37', '#D49B42', '#9B7658', '#C6B39F', '#C94A4A']
         }]
     },
     options: { responsive: true }
