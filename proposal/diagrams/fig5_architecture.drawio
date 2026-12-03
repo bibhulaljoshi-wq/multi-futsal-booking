@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net" agent="FutsalPro-Proposal-Generator" version="24.0.0">
+  <diagram name="Three Tier and ML Architecture" id="futsalpro_fig5_architecture.drawio">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tier0" value="Client Tier
+(Presentation Layer)
+---
+Web Browser
+
+HTML5 &amp; CSS3 (Brown/Cream UI)
+Vanilla JavaScript
+Leaflet.js Interactive Map &amp; Routes
+Chart.js Business Analytics
+Geolocation &amp; Compare UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5EFE6;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="45" y="55" width="265" height="320" as="geometry" /></mxCell>
+        <mxCell id="tier1" value="Application Tier
+(Business &amp; AI Logic Layer)
+---
+Core PHP 8 REST &amp; Pages
+• Auth &amp; RBAC (3 Roles)
+• Haversine &amp; CBF Recommender
+• FCFS Transactional Slot Lock
+• AI Chatbot &amp; eSewa Checkout
+
+Python FastAPI ML Service (:5001)
+• Random Forest Demand Model
+• K-Means Customer Segmentation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2E9DF;strokeColor=#563B28;" vertex="1" parent="1"><mxGeometry x="375" y="55" width="315" height="320" as="geometry" /></mxCell>
+        <mxCell id="tier2" value="Database Tier
+(Data Storage Layer)
+---
+MySQL / MariaDB (futsal_db)
+
+• users &amp; user_preferences
+• futsals &amp; futsal_locations
+• courts, operating_hours, slots
+• bookings &amp; booking_slot_locks
+• payments, reviews, coupons
+• prediction_logs &amp; segments
+• chatbot_conversations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF6E6;strokeColor=#8C6549;" vertex="1" parent="1"><mxGeometry x="755" y="55" width="240" height="320" as="geometry" /></mxCell>
+        <mxCell id="a1" value="HTTP / JSON" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="tier0" target="tier1" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="a2" value="PDO / SQL" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="tier1" target="tier2" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

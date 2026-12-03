@@ -402,7 +402,7 @@ render_navbar('dashboard');
         </div>
     </div>
 </main>
-<script src="assets/js/location.js"></script>
+<script src="assets/js/location.js?v=<?= @filemtime(__DIR__ . '/assets/js/location.js') ?: time() ?>"></script>
 <script>
 function switchDashTab(key, btn) {
     document.querySelectorAll('.dash-tab-pane').forEach(p => p.style.display = 'none');

@@ -1,0 +1,18 @@
+<mxfile host="app.diagrams.net" agent="FutsalPro-Proposal-Generator" version="24.0.0">
+  <diagram name="Features of FutsalPro" id="futsalpro_fig1_features.drawio">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg" value="" style="rounded=1;fillColor=#FAF7F2;strokeColor=#DECFC0;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1050" height="560" as="geometry" /></mxCell>
+        <mxCell id="left" value="FutsalPro
+AI-Powered Multi-Futsal Platform" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2E9DF;strokeColor=none;fontSize=16;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="45" y="50" width="350" height="440" as="geometry" /></mxCell>
+        <mxCell id="f1" value="Multi-Futsal Discovery &amp; Nearest Shortest-Path Map" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF3EB;strokeColor=#CFDDC8;" vertex="1" parent="1"><mxGeometry x="525" y="114" width="450" height="56" as="geometry" /></mxCell>
+        <mxCell id="f2" value="Personalized Content-Based Filtering &amp; Venue Compare" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9EEF5;strokeColor=#C7D3E3;" vertex="1" parent="1"><mxGeometry x="525" y="190" width="450" height="56" as="geometry" /></mxCell>
+        <mxCell id="f3" value="Transactional FCFS Slot Locking &amp; Online Payments" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF6E6;strokeColor=#EED6A1;" vertex="1" parent="1"><mxGeometry x="525" y="266" width="450" height="56" as="geometry" /></mxCell>
+        <mxCell id="f4" value="Random Forest Demand Forecast &amp; K-Means Segments" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5E9E4;strokeColor=#DFC2B7;" vertex="1" parent="1"><mxGeometry x="525" y="342" width="450" height="56" as="geometry" /></mxCell>
+        <mxCell id="f5" value="Database-Grounded AI Futsal Assistant Chatbot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0ECE8;strokeColor=#D4C6BA;" vertex="1" parent="1"><mxGeometry x="525" y="418" width="450" height="56" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

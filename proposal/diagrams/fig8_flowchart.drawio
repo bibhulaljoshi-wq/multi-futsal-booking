@@ -1,0 +1,18 @@
+<mxfile host="app.diagrams.net" agent="FutsalPro-Proposal-Generator" version="24.0.0">
+  <diagram name="Flowchart of FutsalPro" id="futsalpro_fig8_flowchart.drawio">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="st" value="Start" style="ellipse;whiteSpace=wrap;html=1;fillColor=#6F4E37;fontColor=#FFFDF9;" vertex="1" parent="1"><mxGeometry x="495" y="22" width="130" height="44" as="geometry" /></mxCell>
+        <mxCell id="auth" value="Register / Login &amp; RBAC Check" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2E9DF;" vertex="1" parent="1"><mxGeometry x="435" y="92" width="250" height="48" as="geometry" /></mxCell>
+        <mxCell id="c1" value="Customer Discovery &amp; AI Map" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="65" y="165" width="240" height="46" as="geometry" /></mxCell>
+        <mxCell id="c2" value="FCFS Slot Check &amp; Hold" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF6E6;" vertex="1" parent="1"><mxGeometry x="65" y="400" width="240" height="60" as="geometry" /></mxCell>
+        <mxCell id="c3" value="Payment &amp; Review" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="65" y="580" width="240" height="48" as="geometry" /></mxCell>
+        <mxCell id="o1" value="Owner: Futsals, Courts &amp; ML Analytics" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="440" y="250" width="240" height="60" as="geometry" /></mxCell>
+        <mxCell id="a1" value="Admin: Approve Futsals &amp; Global ML" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="815" y="250" width="240" height="60" as="geometry" /></mxCell>
+        <mxCell id="end" value="Logout / Stop" style="ellipse;whiteSpace=wrap;html=1;fillColor=#6F4E37;fontColor=#FFFDF9;" vertex="1" parent="1"><mxGeometry x="495" y="750" width="130" height="44" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

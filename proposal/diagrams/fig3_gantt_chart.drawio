@@ -1,0 +1,26 @@
+<mxfile host="app.diagrams.net" agent="FutsalPro-Proposal-Generator" version="24.0.0">
+  <diagram name="Gantt Chart for FutsalPro" id="futsalpro_fig3_gantt_chart.drawio">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t0" value="Planning &amp; Scope" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="65" width="230" height="32" as="geometry" /></mxCell>
+        <mxCell id="b0" value="" style="rounded=1;fillColor=#6F4E37;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="285" y="73" width="87" height="24" as="geometry" /></mxCell>
+        <mxCell id="t1" value="Requirement &amp; Feasibility" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="109" width="230" height="32" as="geometry" /></mxCell>
+        <mxCell id="b1" value="" style="rounded=1;fillColor=#6F4E37;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="355" y="117" width="93" height="24" as="geometry" /></mxCell>
+        <mxCell id="t2" value="Multi-Futsal DB &amp; UI Design" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="153" width="230" height="32" as="geometry" /></mxCell>
+        <mxCell id="b2" value="" style="rounded=1;fillColor=#6F4E37;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="430" y="161" width="116" height="24" as="geometry" /></mxCell>
+        <mxCell id="t3" value="Core PHP &amp; FCFS Coding" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="197" width="230" height="32" as="geometry" /></mxCell>
+        <mxCell id="b3" value="" style="rounded=1;fillColor=#6F4E37;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="518" y="205" width="204" height="24" as="geometry" /></mxCell>
+        <mxCell id="t4" value="Haversine, CBF &amp; Chatbot" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="241" width="230" height="32" as="geometry" /></mxCell>
+        <mxCell id="b4" value="" style="rounded=1;fillColor=#6F4E37;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="635" y="249" width="163" height="24" as="geometry" /></mxCell>
+        <mxCell id="t5" value="Python ML (RF &amp; K-Means)" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="285" width="230" height="32" as="geometry" /></mxCell>
+        <mxCell id="b5" value="" style="rounded=1;fillColor=#6F4E37;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="705" y="293" width="151" height="24" as="geometry" /></mxCell>
+        <mxCell id="t6" value="Testing &amp; Optimization" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="329" width="230" height="32" as="geometry" /></mxCell>
+        <mxCell id="b6" value="" style="rounded=1;fillColor=#6F4E37;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="810" y="337" width="116" height="24" as="geometry" /></mxCell>
+        <mxCell id="t7" value="Deployment &amp; Documentation" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="373" width="230" height="32" as="geometry" /></mxCell>
+        <mxCell id="b7" value="" style="rounded=1;fillColor=#D49B42;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="314" y="381" width="670" height="24" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

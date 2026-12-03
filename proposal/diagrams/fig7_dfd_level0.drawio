@@ -1,0 +1,24 @@
+<mxfile host="app.diagrams.net" agent="FutsalPro-Proposal-Generator" version="24.0.0">
+  <diagram name="Level 0 DFD of FutsalPro" id="futsalpro_fig7_dfd_level0.drawio">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="proc" value="0.0
+FutsalPro Multi-Futsal AI Booking System" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2E9DF;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="420" y="225" width="240" height="160" as="geometry" /></mxCell>
+        <mxCell id="cust" value="Customer (Player)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAF7F2;strokeColor=#2D221B;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="45" y="70" width="175" height="78" as="geometry" /></mxCell>
+        <mxCell id="owner" value="Futsal Owner" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAF7F2;strokeColor=#2D221B;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="45" y="455" width="175" height="78" as="geometry" /></mxCell>
+        <mxCell id="admin" value="Super Admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAF7F2;strokeColor=#2D221B;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="860" y="70" width="175" height="78" as="geometry" /></mxCell>
+        <mxCell id="ext" value="AI/ML Engine &amp; Payment Gateway" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAF7F2;strokeColor=#2D221B;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="860" y="455" width="175" height="78" as="geometry" /></mxCell>
+        <mxCell id="fl0" value="GPS / Search, FCFS Booking &amp; Chat" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="cust" target="proc" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="fl1" value="Nearest Map, CBF Recs &amp; Slot Hold" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="proc" target="cust" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="fl2" value="Futsal, Courts, Schedules &amp; Prices" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="owner" target="proc" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="fl3" value="Bookings, RF Forecast &amp; K-Means" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="proc" target="owner" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="fl4" value="Futsal Approval, Coupons &amp; Settings" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="admin" target="proc" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="fl5" value="Pending Queue &amp; Global Analytics" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="proc" target="admin" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="fl6" value="ML Features &amp; Payment Payload" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="proc" target="ext" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="fl7" value="Demand Forecast, Clusters &amp; Tx Status" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="ext" target="proc" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

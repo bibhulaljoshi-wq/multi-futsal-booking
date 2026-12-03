@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net" agent="FutsalPro-Proposal-Generator" version="24.0.0">
+  <diagram name="Multi-Futsal ER Diagram" id="futsalpro_fig6_er_diagram.drawio">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="de1_r_owns" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="users" target="r_owns" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de2_r_owns" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="r_owns" target="futsals" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de1_r_loc" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="futsals" target="r_loc" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de2_r_loc" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="r_loc" target="locations" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de1_r_hasc" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="futsals" target="r_hasc" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de2_r_hasc" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="r_hasc" target="courts" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de1_r_sched" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="courts" target="r_sched" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de2_r_sched" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="r_sched" target="hours" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de1_r_pref" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="users" target="r_pref" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de2_r_pref" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="r_pref" target="prefs" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de1_r_res" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="users" target="r_res" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de2_r_res" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="r_res" target="bookings" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de1_r_slot" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="courts" target="r_slot" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de2_r_slot" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="r_slot" target="bookings" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de1_r_lock" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="bookings" target="r_lock" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de2_r_lock" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="r_lock" target="locks" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de1_r_pay" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="bookings" target="r_pay" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="de2_r_pay" value="" style="endArrow=none;html=1;" edge="1" parent="1" source="r_pay" target="payments" ><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="r_owns" value="Owns 1 : N" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF6E6;strokeColor=#D49B42;" vertex="1" parent="1"><mxGeometry x="342" y="78" width="82" height="58" as="geometry" /></mxCell>
+        <mxCell id="r_loc" value="Located At 1 : 1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF6E6;strokeColor=#D49B42;" vertex="1" parent="1"><mxGeometry x="726" y="78" width="86" height="58" as="geometry" /></mxCell>
+        <mxCell id="r_hasc" value="Has 1 : N" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF6E6;strokeColor=#D49B42;" vertex="1" parent="1"><mxGeometry x="528" y="200" width="88" height="56" as="geometry" /></mxCell>
+        <mxCell id="r_sched" value="Defines 1 : N" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF6E6;strokeColor=#D49B42;" vertex="1" parent="1"><mxGeometry x="726" y="315" width="86" height="58" as="geometry" /></mxCell>
+        <mxCell id="r_pref" value="Sets 1 : 1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF6E6;strokeColor=#D49B42;" vertex="1" parent="1"><mxGeometry x="118" y="198" width="84" height="56" as="geometry" /></mxCell>
+        <mxCell id="r_res" value="Reserves 1 : N" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF6E6;strokeColor=#D49B42;" vertex="1" parent="1"><mxGeometry x="332" y="415" width="88" height="58" as="geometry" /></mxCell>
+        <mxCell id="r_slot" value="Allocated 1 : N" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF6E6;strokeColor=#D49B42;" vertex="1" parent="1"><mxGeometry x="528" y="434" width="88" height="58" as="geometry" /></mxCell>
+        <mxCell id="r_lock" value="Locks 1 : N" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF6E6;strokeColor=#D49B42;" vertex="1" parent="1"><mxGeometry x="726" y="552" width="86" height="58" as="geometry" /></mxCell>
+        <mxCell id="r_pay" value="Paid By 1 : N" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF6E6;strokeColor=#D49B42;" vertex="1" parent="1"><mxGeometry x="332" y="550" width="86" height="58" as="geometry" /></mxCell>
+        <mxCell id="users" value="Users
+---
+PK id | role (customer/owner/admin)
+name, email, phone, password
+city, area, lat, lng, loyalty_points" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="60" y="45" width="230" height="128" as="geometry" /></mxCell>
+        <mxCell id="futsals" value="Futsals
+---
+PK id | FK owner_id -&gt; users
+name, slug, description, facilities
+surface_type, verification_status
+avg_rating, review_count, policy_hrs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="455" y="45" width="235" height="136" as="geometry" /></mxCell>
+        <mxCell id="locations" value="Futsal_Locations
+---
+PK id | FK futsal_id -&gt; futsals
+address_line, area, city, district
+latitude, longitude, landmark" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="845" y="45" width="235" height="120" as="geometry" /></mxCell>
+        <mxCell id="prefs" value="User_Preferences
+---
+PK id | FK user_id -&gt; users
+preferred_city, area, max_dist_km
+budget_min/max, surface, time_slot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="45" y="290" width="235" height="112" as="geometry" /></mxCell>
+        <mxCell id="courts" value="Courts
+---
+PK id | FK futsal_id -&gt; futsals
+name, court_type, surface_type
+capacity, base_rate, peak_mult
+weekend_mult, is_indoor, status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="455" y="280" width="235" height="130" as="geometry" /></mxCell>
+        <mxCell id="hours" value="Operating_Hours &amp;
+Time_Slots
+---
+PK id | FK futsal_id / court_id
+day_of_week, open/close_time
+start/end_time, custom_rate, is_active" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="845" y="285" width="235" height="120" as="geometry" /></mxCell>
+        <mxCell id="bookings" value="Bookings
+---
+PK id | booking_code
+FK user_id, futsal_id, court_id, coupon_id
+booking_date, start_time, end_time
+total_amount, status, expires_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="455" y="515" width="240" height="140" as="geometry" /></mxCell>
+        <mxCell id="locks" value="Booking_Slot_Locks
+---
+PK id | FK booking_id -&gt; bookings
+court_id, booking_date, slot_start
+active_flag (UNIQUE FCFS Guard)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="845" y="525" width="235" height="115" as="geometry" /></mxCell>
+        <mxCell id="payments" value="Payments
+---
+PK id | FK booking_id, user_id
+amount, payment_method, status
+transaction_id, gateway_ref, paid_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="60" y="520" width="230" height="118" as="geometry" /></mxCell>
+        <mxCell id="reviews" value="Reviews &amp; Favorites
+---
+PK id | FK futsal_id, user_id, booking_id
+rating, comment, owner_reply" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="215" y="700" width="240" height="96" as="geometry" /></mxCell>
+        <mxCell id="ml" value="AI/ML &amp; Chatbot Logs
+(Predictions, Segments, Chat)
+---
+prediction_logs (futsal_id, target_hr, demand)
+customer_segments (user_id, segment_name)
+chatbot_conversations (session, msg, intent)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#6F4E37;" vertex="1" parent="1"><mxGeometry x="565" y="695" width="295" height="102" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
