@@ -196,7 +196,7 @@ render_navbar('admin_courts', '../');
             </form>
         </div>
 
-        <div class="surface-card" style="grid-column: span 2;">
+        <div class="surface-card col-span-2">
             <h3 style="margin-bottom:1rem;">All Platform Courts (<?= count($courts) ?>)</h3>
             <div class="table-responsive">
                 <table class="data-table">

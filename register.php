@@ -87,11 +87,11 @@ render_navbar('register');
             <div class="form-group">
                 <label>I am registering as</label>
                 <div class="grid grid-2" style="gap:0.65rem;">
-                    <label style="display:flex; align-items:center; gap:0.5rem; padding:0.65rem; border:1px solid var(--border); border-radius:8px; cursor:pointer;">
+                    <label class="role-choice-label">
                         <input type="radio" name="account_type" value="customer" <?= $selectedRole === 'customer' ? 'checked' : '' ?>>
                         <span>Player / Customer</span>
                     </label>
-                    <label style="display:flex; align-items:center; gap:0.5rem; padding:0.65rem; border:1px solid var(--border); border-radius:8px; cursor:pointer;">
+                    <label class="role-choice-label">
                         <input type="radio" name="account_type" value="owner" <?= $selectedRole === 'owner' ? 'checked' : '' ?>>
                         <span>Futsal Owner</span>
                     </label>

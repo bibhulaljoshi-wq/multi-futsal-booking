@@ -107,7 +107,7 @@ render_navbar('admin_futsals', '../');
                             </td>
                             <td>
                                 <strong><?= (int)$f['court_count'] ?></strong> court(s)<br>
-                                <small class="text-muted">★ <?= number_format((float)$f['avg_rating'], 1) ?> (<?= (int)$f['review_count'] ?>) &bull; <?= e($f['surface_type']) ?></small>
+                                <small class="text-muted"><i class="fa-solid fa-star" style="color:var(--accent);"></i> <?= number_format((float)$f['avg_rating'], 1) ?> (<?= (int)$f['review_count'] ?>) &bull; <?= e($f['surface_type']) ?></small>
                             </td>
                             <td>
                                 <?php if ($f['verification_status'] === 'approved'): ?>

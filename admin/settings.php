@@ -43,7 +43,7 @@ foreach ($rows as $r) {
 render_head('System Settings', '../');
 render_navbar('admin_settings', '../');
 ?>
-<main class="container" style="padding-bottom:3.5rem; max-width:860px;">
+<main class="container page-main page-narrow">
     <div class="page-header">
         <div>
             <h1>Platform System Settings</h1>

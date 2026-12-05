@@ -104,7 +104,7 @@ render_navbar('admin_owners', '../');
             </form>
         </div>
 
-        <div class="surface-card" style="grid-column: span 2;">
+        <div class="surface-card col-span-2">
             <h3 style="margin-bottom:1rem;">Registered Owners (<?= count($owners) ?>)</h3>
             <div class="table-responsive">
                 <table class="data-table">

@@ -46,7 +46,7 @@ $reviews = $rStmt->fetchAll();
 render_head('Customer Reviews', '../');
 render_navbar('owner_reviews', '../');
 ?>
-<main class="container" style="padding-bottom:3.5rem;">
+<main class="container page-main">
     <div class="page-header">
         <div>
             <h1>Customer Reviews &amp; Ratings</h1>

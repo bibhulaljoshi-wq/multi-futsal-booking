@@ -31,7 +31,7 @@ if (!is_array($images) || empty($images)) {
 render_head($court['name']);
 render_navbar('explore');
 ?>
-<main class="container" style="padding-bottom:3rem;">
+<main class="container page-main">
     <div class="page-header">
         <div>
             <a href="futsal_details.php?id=<?= (int)$court['parent_futsal_id'] ?>" class="text-muted" style="font-size:0.9rem;"><i class="fa-solid fa-arrow-left"></i> <?= e($court['futsal_name']) ?></a>

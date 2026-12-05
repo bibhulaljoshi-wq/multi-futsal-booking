@@ -79,7 +79,7 @@ render_navbar('admin_coupons', '../');
             </form>
         </div>
 
-        <div class="surface-card" style="grid-column: span 2;">
+        <div class="surface-card col-span-2">
             <h3 style="margin-bottom:1rem;">Existing Coupons (<?= count($coupons) ?>)</h3>
             <div class="table-responsive">
                 <table class="data-table">

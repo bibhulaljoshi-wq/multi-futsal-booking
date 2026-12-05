@@ -36,7 +36,7 @@ if (is_logged_in() && current_role() === 'customer') {
 render_head($futsal['name'], '', true);
 render_navbar('explore');
 ?>
-<main class="container" style="padding-bottom:3rem;">
+<main class="container page-main">
     <div class="page-header">
         <div>
             <a href="explore.php" class="text-muted" style="font-size:0.9rem;"><i class="fa-solid fa-arrow-left"></i> Back to Explore</a>
@@ -69,7 +69,7 @@ render_navbar('explore');
     </div>
 
     <div class="grid grid-3" style="align-items:start;">
-        <div style="grid-column: span 2; display:flex; flex-direction:column; gap:1.5rem;">
+        <div class="col-span-2 stack-lg">
             <div class="surface-card">
                 <h2 style="font-size:1.3rem; margin-bottom:0.75rem;">About This Venue</h2>
                 <p class="text-muted"><?= nl2br(e($futsal['description'])) ?></p>

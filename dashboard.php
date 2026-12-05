@@ -125,7 +125,7 @@ $recommendations = get_personalized_recommendations($pdo, $userId, [], 3);
 render_head('Customer Dashboard', '', true);
 render_navbar('dashboard');
 ?>
-<main class="container" style="padding-bottom:3.5rem;">
+<main class="container page-main">
     <div class="page-header">
         <div>
             <h1>Welcome, <?= e($user['name']) ?></h1>
@@ -201,7 +201,7 @@ render_navbar('dashboard');
             <div>
                 <strong><i class="fa-solid fa-ticket"></i> Reward Coupons Ready:</strong>
                 <?php foreach ($assignedCoupons as $ac): ?>
-                    <span class="badge badge-success" style="background:#fff; margin-left:0.35rem;"><?= e($ac['code']) ?> (<?= (float)$ac['discount_percent'] ?>% OFF)</span>
+                    <span class="badge badge-success" style="background:var(--surface); margin-left:0.35rem;"><?= e($ac['code']) ?> (<?= (float)$ac['discount_percent'] ?>% OFF)</span>
                 <?php endforeach; ?>
             </div>
             <small>Requires 1,000+ loyalty points at checkout</small>
@@ -391,7 +391,7 @@ render_navbar('dashboard');
                     <label>Must-Have Facilities</label>
                     <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
                         <?php foreach (['Parking', 'Floodlights', 'Showers', 'Changing Rooms', 'Cafeteria', 'WiFi'] as $fac): ?>
-                            <label class="chip" style="cursor:pointer;">
+                            <label class="chip chip-clickable">
                                 <input type="checkbox" name="preferred_facilities[]" value="<?= e($fac) ?>" <?= in_array($fac, $prefFacilities, true) ? 'checked' : '' ?>> <?= e($fac) ?>
                             </label>
                         <?php endforeach; ?>
@@ -510,10 +510,10 @@ async function loadNearestMapAndRoutes(userLat, userLng, label) {
             <div style="min-width:195px;">
                 <strong>#${idx + 1} ${escHtml(f.name)}</strong><br>
                 <small>${escHtml(f.area)}, ${escHtml(f.city)}</small><br>
-                <strong style="color:#6F4E37;">${f.distance_km} km away &bull; From Rs. ${Math.round(f.min_price)}/hr</strong><br>
+                <strong style="color:#76543D;">${f.distance_km} km away &bull; From Rs. ${Math.round(f.min_price)}/hr</strong><br>
                 <div style="margin-top:6px;display:flex;gap:8px;">
-                    <a href="futsal_details.php?id=${fid}" style="color:#6F4E37;font-weight:700;">Details</a> &bull;
-                    <a href="book.php?futsal_id=${fid}" style="color:#6F4E37;font-weight:700;">Book Now</a>
+                    <a href="futsal_details.php?id=${fid}" style="color:#76543D;font-weight:700;">Details</a> &bull;
+                    <a href="book.php?futsal_id=${fid}" style="color:#76543D;font-weight:700;">Book Now</a>
                 </div>
             </div>
         `);
@@ -605,7 +605,7 @@ async function selectDashboardFutsalPath(futsalId, openPopup = false, scrollToMa
     // Draw instant dashed Haversine line immediately, then upgrade to OSRM road route if available
     dashRouteLayer.clearLayers();
     const directLine = L.polyline([[dashUserCoords.lat, dashUserCoords.lng], [fLat, fLng]], {
-        color: '#6F4E37',
+        color: '#76543D',
         weight: 4,
         opacity: 0.75,
         dashArray: '8, 8'
@@ -628,15 +628,15 @@ async function selectDashboardFutsalPath(futsalId, openPopup = false, scrollToMa
     if (dashSelectedFutsalId !== Number(futsalId)) return;
 
     dashRouteLayer.clearLayers();
-    // Cream outer casing + Rich Brown route path for sharp visibility over map tiles
+    // Cream outer casing + Warm Futsal Brown route path for sharp visibility over map tiles
     L.polyline(routeData.coords, {
-        color: '#FFFDF9',
+        color: '#FFFFFF',
         weight: 8,
-        opacity: 0.9
+        opacity: 0.92
     }).addTo(dashRouteLayer);
 
     const activeLine = L.polyline(routeData.coords, {
-        color: '#6F4E37',
+        color: '#76543D',
         weight: 5,
         opacity: 0.95,
         dashArray: routeData.mode === 'direct' ? '8, 8' : null

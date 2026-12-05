@@ -5,7 +5,7 @@ require_once __DIR__ . '/includes/layout.php';
 render_head('About FutsalPro');
 render_navbar('about');
 ?>
-<main class="container" style="padding-bottom:3rem;">
+<main class="container page-main">
     <div class="page-header">
         <div>
             <h1>About FutsalPro Multi-Futsal Platform</h1>

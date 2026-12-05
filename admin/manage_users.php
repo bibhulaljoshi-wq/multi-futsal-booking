@@ -122,7 +122,7 @@ render_navbar('admin_users', '../');
             </form>
         </div>
 
-        <div class="surface-card" style="grid-column: span 2;">
+        <div class="surface-card col-span-2">
             <h3 style="margin-bottom:1rem;">Registered Customers (<?= count($users) ?>)</h3>
             <div class="table-responsive">
                 <table class="data-table">
@@ -141,7 +141,7 @@ render_navbar('admin_users', '../');
                             <tr>
                                 <td><strong><?= e($u['name']) ?></strong></td>
                                 <td><?= e($u['email']) ?><br><small class="text-muted"><?= e($u['phone_number'] ?? '-') ?></small></td>
-                                <td><span class="badge badge-success">★ <?= (int)$u['loyalty_points'] ?></span></td>
+                                <td><span class="badge badge-success"><i class="fa-solid fa-star"></i> <?= (int)$u['loyalty_points'] ?></span></td>
                                 <td><span class="badge <?= ($u['status'] ?? 'active') === 'active' ? 'badge-success' : 'badge-danger' ?>"><?= ucfirst($u['status'] ?? 'active') ?></span></td>
                                 <td><?= date('M j, Y', strtotime($u['created_at'])) ?></td>
                                 <td>

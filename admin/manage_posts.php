@@ -67,7 +67,7 @@ render_navbar('admin_posts', '../');
             </form>
         </div>
 
-        <div class="surface-card" style="grid-column: span 2;">
+        <div class="surface-card col-span-2">
             <h3 style="margin-bottom:1rem;">Published Announcements (<?= count($posts) ?>)</h3>
             <div class="table-responsive">
                 <table class="data-table">

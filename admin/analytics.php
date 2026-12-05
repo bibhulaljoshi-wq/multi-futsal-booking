@@ -78,7 +78,7 @@ render_navbar('admin_analytics', '../');
                             <td><?= (int)$vp['court_count'] ?></td>
                             <td><span class="badge badge-success"><?= (int)$vp['paid_count'] ?></span></td>
                             <td><?= (int)$vp['lost_count'] ?></td>
-                            <td>★ <?= number_format((float)$vp['avg_rating'], 1) ?></td>
+                            <td><span class="rating-pill"><i class="fa-solid fa-star"></i> <?= number_format((float)$vp['avg_rating'], 1) ?></span></td>
                             <td><strong>Rs. <?= number_format((float)$vp['revenue'], 2) ?></strong></td>
                         </tr>
                     <?php endforeach; ?>
@@ -143,7 +143,7 @@ render_navbar('admin_analytics', '../');
         <?php if (($segmentsRes['status'] ?? '') === 'clustered' && !empty($segmentsRes['customers'])): ?>
             <div class="grid grid-3" style="align-items:start;">
                 <div><canvas id="adminKmeansChart" height="220"></canvas></div>
-                <div style="grid-column: span 2;">
+                <div class="col-span-2">
                     <div class="table-responsive">
                         <table class="data-table">
                             <thead>
@@ -182,7 +182,7 @@ new Chart(document.getElementById('adminRfChart'), {
         datasets: [{
             label: 'Expected Hourly Bookings',
             data: <?= json_encode(array_column($demandPrediction['hourly_summary'], 'expected_bookings')) ?>,
-            backgroundColor: '#6F4E37',
+            backgroundColor: '#76543D',
             borderRadius: 5
         }]
     },
@@ -197,7 +197,7 @@ new Chart(document.getElementById('adminKmeansChart'), {
         labels: <?= json_encode(array_keys($segmentsRes['segment_counts'])) ?>,
         datasets: [{
             data: <?= json_encode(array_values($segmentsRes['segment_counts'])) ?>,
-            backgroundColor: ['#6F4E37', '#D49B42', '#9B7658', '#C6B39F', '#C94A4A']
+            backgroundColor: ['#76543D', '#D99A42', '#39865A', '#C4B3A0', '#D9534F']
         }]
     },
     options: { responsive: true }

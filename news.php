@@ -12,7 +12,7 @@ $posts = $pdo->query("
 render_head('News & Announcements');
 render_navbar('news');
 ?>
-<main class="container" style="max-width:900px; padding-bottom:3rem;">
+<main class="container page-main page-narrow">
     <div class="page-header">
         <div>
             <h1>Latest News, Tournaments &amp; Offers</h1>

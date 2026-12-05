@@ -211,7 +211,7 @@ new Chart(document.getElementById('adminVenueChart'), {
         datasets: [{
             label: 'Total Revenue (Rs.)',
             data: <?= json_encode(array_map(fn($r) => (float)$r['rev'], $revByFutsal)) ?>,
-            backgroundColor: '#6F4E37',
+            backgroundColor: '#76543D',
             borderRadius: 6
         }]
     },

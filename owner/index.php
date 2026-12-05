@@ -171,7 +171,7 @@ render_navbar('owner_dash', '../');
                                     <?php endif; ?>
                                 </div>
                                 <div class="text-muted" style="font-size:0.84rem;">
-                                    <?= e($f['area']) ?>, <?= e($f['city']) ?> &bull; <?= (int)$f['court_count'] ?> court(s) &bull; ★ <?= number_format((float)$f['avg_rating'], 1) ?>
+                                    <?= e($f['area']) ?>, <?= e($f['city']) ?> &bull; <?= (int)$f['court_count'] ?> court(s) &bull; <i class="fa-solid fa-star" style="color:var(--accent);"></i> <?= number_format((float)$f['avg_rating'], 1) ?>
                                 </div>
                             </div>
                             <div style="display:flex; gap:0.4rem;">
@@ -200,7 +200,7 @@ render_navbar('owner_dash', '../');
 
     <!-- Recent Bookings & Customer Reviews -->
     <div class="grid grid-3" style="align-items:start;">
-        <div class="surface-card" style="grid-column: span 2;">
+        <div class="surface-card col-span-2">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
                 <h3>Recent Venue Bookings</h3>
                 <a href="manage_bookings.php" class="btn btn-outline btn-sm">All Bookings</a>
@@ -285,7 +285,7 @@ new Chart(ctx, {
             {
                 label: 'Revenue (Rs.)',
                 data: <?= json_encode(array_map(fn($r) => (float)$r['rev'], $trendRows)) ?>,
-                backgroundColor: 'rgba(111, 78, 55, 0.84)',
+                backgroundColor: 'rgba(118, 84, 61, 0.86)',
                 borderRadius: 6,
                 yAxisID: 'y'
             },
@@ -293,8 +293,8 @@ new Chart(ctx, {
                 label: 'Confirmed Bookings',
                 type: 'line',
                 data: <?= json_encode(array_map(fn($r) => (int)$r['booking_cnt'], $trendRows)) ?>,
-                borderColor: '#D49B42',
-                backgroundColor: '#D49B42',
+                borderColor: '#D99A42',
+                backgroundColor: '#D99A42',
                 tension: 0.3,
                 yAxisID: 'y1'
             }

@@ -5,7 +5,7 @@ require_once __DIR__ . '/includes/layout.php';
 render_head('AI Futsal Assistant');
 render_navbar('assistant');
 ?>
-<main class="container" style="max-width:960px; padding-bottom:3rem;">
+<main class="container page-main page-narrow">
     <div class="page-header">
         <div>
             <h1>AI Futsal Assistant</h1>

@@ -270,7 +270,7 @@ render_navbar('owner_courts', '../');
         </div>
 
         <!-- Table -->
-        <div class="surface-card" style="grid-column: span 2;">
+        <div class="surface-card col-span-2">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
                 <h3>Your Courts (<?= count($courts) ?>)</h3>
                 <form method="GET" style="display:flex; gap:0.4rem;">

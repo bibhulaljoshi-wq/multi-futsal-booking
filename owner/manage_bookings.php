@@ -111,7 +111,7 @@ render_navbar('owner_bookings', '../');
     <?php render_flash_messages(); ?>
 
     <!-- Filter Bar -->
-    <form method="GET" class="surface-card" style="margin-bottom:1.5rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:0.75rem; align-items:end;">
+    <form method="GET" class="surface-card filter-grid-bar">
         <div>
             <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:0.25rem;">Futsal</label>
             <select name="futsal_id" class="form-control">

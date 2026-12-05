@@ -98,7 +98,7 @@ foreach ($bookings as $bk) {
 render_head('Complete Payment');
 render_navbar('dashboard');
 ?>
-<main class="container" style="max-width:780px; padding:2rem 1.25rem 3.5rem;">
+<main class="container page-main page-narrow" style="max-width:780px;">
     <div class="surface-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
             <div>

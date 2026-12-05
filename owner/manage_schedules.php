@@ -91,7 +91,7 @@ if ($selectedCourtId > 0) {
 render_head('Schedules & Time Slots', '../');
 render_navbar('owner_schedules', '../');
 ?>
-<main class="container" style="padding-bottom:3.5rem;">
+<main class="container page-main">
     <div class="page-header">
         <div>
             <h1>Schedules &amp; Slot Rates</h1>

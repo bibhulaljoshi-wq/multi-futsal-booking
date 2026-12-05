@@ -49,7 +49,7 @@ $user = $stmt->fetch();
 render_head('My Profile');
 render_navbar('dashboard');
 ?>
-<main class="container" style="max-width:920px; padding-bottom:3rem;">
+<main class="container page-main page-narrow">
     <div class="page-header">
         <div>
             <h1>Account &amp; Profile Settings</h1>

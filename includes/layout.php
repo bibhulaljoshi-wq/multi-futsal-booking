@@ -91,15 +91,16 @@ function render_navbar(string $active = 'home', string $prefix = ''): void
         'owner'       => 'Owner',
         default       => 'Pro',
     };
+    $headerClass = 'site-header' . ($role === 'super_admin' ? ' nav-admin' : '');
     ?>
-    <header class="site-header">
+    <header class="<?= $headerClass ?>" id="siteHeader">
         <div class="container nav-inner">
             <a href="<?= e($homeHref) ?>" class="brand-logo">
                 <span class="brand-badge"><i class="fa-solid fa-futbol"></i></span>
                 <span>Futsal<strong><?= $brandTag ?></strong></span>
             </a>
 
-            <button type="button" class="nav-toggle" aria-label="Toggle navigation" onclick="document.getElementById('mainNavMenu').classList.toggle('open')">
+            <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainNavMenu">
                 <i class="fa-solid fa-bars"></i>
             </button>
 
@@ -117,7 +118,7 @@ function render_navbar(string $active = 'home', string $prefix = ''): void
                     <?php if ($loggedIn): ?>
                         <?php if ($role === 'customer'): ?>
                             <a href="<?= e($prefix) ?>profile.php" class="user-pill">
-                                <i class="fa-solid fa-user-circle"></i>
+                                <i class="fa-solid fa-circle-user"></i>
                                 <span><?= $userName ?></span>
                             </a>
                         <?php else: ?>
@@ -135,6 +136,38 @@ function render_navbar(string $active = 'home', string $prefix = ''): void
             </nav>
         </div>
     </header>
+    <script>
+    (function () {
+        const header = document.getElementById('siteHeader');
+        const toggleBtn = document.getElementById('navToggleBtn');
+        const menu = document.getElementById('mainNavMenu');
+        if (toggleBtn && menu) {
+            const setOpen = (open) => {
+                menu.classList.toggle('open', open);
+                toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                const icon = toggleBtn.querySelector('i');
+                if (icon) icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+            };
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setOpen(!menu.classList.contains('open'));
+            });
+            document.addEventListener('click', (e) => {
+                if (menu.classList.contains('open') && !menu.contains(e.target) && !toggleBtn.contains(e.target)) {
+                    setOpen(false);
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false);
+            });
+        }
+        if (header) {
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('scrolled', window.scrollY > 8);
+            }, { passive: true });
+        }
+    })();
+    </script>
     <?php
 }
 
@@ -203,15 +236,15 @@ function render_footer(string $prefix = ''): void
             <i class="fa-solid fa-robot"></i>
             <span>AI Futsal Help</span>
         </button>
-        <div id="aiChatDrawer" class="chat-drawer" style="display:none;">
+        <div id="aiChatDrawer" class="chat-drawer">
             <div class="chat-drawer-header">
                 <div>
                     <strong><i class="fa-solid fa-robot"></i> FutsalPro AI Assistant</strong>
                     <small>Live DB Availability &amp; Recommendations</small>
                 </div>
-                <div style="display:flex; gap:0.5rem; align-items:center;">
-                    <a href="<?= e($prefix) ?>assistant.php" title="Full Screen" style="color:white;"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></a>
-                    <button type="button" onclick="toggleChatWidget()" style="background:none;border:none;color:white;cursor:pointer;font-size:1.1rem;"><i class="fa-solid fa-xmark"></i></button>
+                <div class="chat-drawer-actions">
+                    <a href="<?= e($prefix) ?>assistant.php" title="Full Screen" class="chat-drawer-iconbtn"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></a>
+                    <button type="button" onclick="toggleChatWidget()" aria-label="Close AI assistant" class="chat-drawer-iconbtn"><i class="fa-solid fa-xmark"></i></button>
                 </div>
             </div>
             <div id="widgetChatMessages" class="chat-drawer-body">
@@ -236,7 +269,7 @@ function render_footer(string $prefix = ''): void
 
     function toggleChatWidget() {
         const d = document.getElementById('aiChatDrawer');
-        d.style.display = d.style.display === 'none' ? 'flex' : 'none';
+        if (d) d.classList.toggle('is-open');
     }
     function appendWidgetMsg(text, who) {
         const box = document.getElementById('widgetChatMessages');

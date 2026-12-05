@@ -33,7 +33,7 @@ if (is_logged_in() && current_role() === 'customer') {
 render_head('Explore Futsals', '', true);
 render_navbar('explore');
 ?>
-<main class="container" style="padding-bottom:3rem;">
+<main class="container page-main">
     <div class="page-header">
         <div>
             <h1>Explore Futsal Venues</h1>
@@ -181,7 +181,7 @@ render_navbar('explore');
 </main>
 
 <!-- Floating Compare Bar -->
-<div id="compareFloatingBar" style="display:none; position:fixed; left:1.25rem; bottom:1.25rem; z-index:1100; background:var(--surface); border:1px solid var(--primary); padding:0.75rem 1.1rem; border-radius:999px; box-shadow:var(--shadow-md); align-items:center; gap:0.85rem;">
+<div id="compareFloatingBar" class="compare-floating-bar" style="display:none;">
     <span><strong id="compareCount">0</strong> venues selected</span>
     <a id="compareLink" href="compare.php" class="btn btn-primary btn-sm">Compare Now</a>
 </div>
@@ -223,7 +223,7 @@ function toggleExploreView() {
                 <div style="min-width:190px;">
                     <img src="${v.cover}" style="width:100%;height:85px;object-fit:cover;border-radius:6px;margin-bottom:5px;">
                     <strong>${v.name}</strong><br><small>${v.area}, ${v.city}</small>${distTxt}<br>
-                    <strong style="color:#6F4E37;">From Rs. ${v.min_price}/hr</strong><br>
+                    <strong style="color:#76543D;">From Rs. ${v.min_price}/hr</strong><br>
                     <a href="futsal_details.php?id=${v.id}">View Courts</a> &bull;
                     <a href="https://www.google.com/maps/dir/?api=1&destination=${v.lat},${v.lng}" target="_blank">Directions</a>
                 </div>

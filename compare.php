@@ -17,7 +17,7 @@ $compared = array_values(array_filter($allFutsals, fn($f) => in_array((int)$f['i
 render_head('Compare Futsals');
 render_navbar('compare');
 ?>
-<main class="container" style="padding-bottom:3rem;">
+<main class="container page-main">
     <div class="page-header">
         <div>
             <h1>Compare Futsal Venues</h1>
@@ -30,7 +30,7 @@ render_navbar('compare');
         <label style="font-weight:700; display:block; margin-bottom:0.6rem;">Select up to 4 futsals to compare:</label>
         <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
             <?php foreach ($allFutsals as $f): ?>
-                <label class="chip" style="padding:0.45rem 0.75rem; cursor:pointer; font-size:0.86rem;">
+                <label class="chip chip-clickable">
                     <input type="checkbox" class="cmp-check" value="<?= (int)$f['id'] ?>" <?= in_array((int)$f['id'], $selectedIds, true) ? 'checked' : '' ?>>
                     <span><?= e($f['name']) ?> (<?= e($f['area']) ?>)</span>
                 </label>

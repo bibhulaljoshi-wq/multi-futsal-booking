@@ -177,7 +177,7 @@ render_navbar('owner_futsals', '../');
 
     <div class="grid grid-3" style="align-items:start;">
         <!-- Form Column -->
-        <div class="surface-card" style="grid-column: span 2;">
+        <div class="surface-card col-span-2">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
                 <h3><?= $editFutsal ? 'Edit Futsal: ' . e($editFutsal['name']) : 'Register New Futsal Business' ?></h3>
                 <?php if ($editFutsal): ?>
@@ -240,7 +240,7 @@ render_navbar('owner_futsals', '../');
 
                 <div class="form-group">
                     <label>Pin Geographical Coordinates (Used by Haversine Nearest-Futsal Search)</label>
-                    <p class="text-muted" style="font-size:0.82rem; margin-bottom:0.4rem;">Click anywhere on the map or drag the green marker.</p>
+                    <p class="text-muted" style="font-size:0.82rem; margin-bottom:0.4rem;">Click anywhere on the map or drag the pin marker.</p>
                     <div id="ownerFutsalMap" style="height:260px; border-radius:var(--radius-sm); border:1px solid var(--border); margin-bottom:0.65rem;"></div>
                     <div class="grid grid-2" style="gap:0.75rem;">
                         <div><small class="text-muted">Latitude</small><input type="number" step="0.000001" name="latitude" id="futsalLat" class="form-control" required value="<?= e((string)($editFutsal['latitude'] ?? '27.717200')) ?>"></div>
@@ -252,7 +252,7 @@ render_navbar('owner_futsals', '../');
                     <label>Available Facilities</label>
                     <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
                         <?php foreach ($availableFacilities as $fac): ?>
-                            <label class="chip" style="cursor:pointer;">
+                            <label class="chip chip-clickable">
                                 <input type="checkbox" name="facilities[]" value="<?= e($fac) ?>" <?= in_array($fac, $selectedFacs, true) ? 'checked' : '' ?>> <?= e($fac) ?>
                             </label>
                         <?php endforeach; ?>

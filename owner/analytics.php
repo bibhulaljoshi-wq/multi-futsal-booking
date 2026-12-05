@@ -197,7 +197,7 @@ render_navbar('owner_analytics', '../');
                     <h4 style="margin-bottom:0.75rem;">Segment Distribution</h4>
                     <canvas id="kmeansChart" height="220"></canvas>
                 </div>
-                <div style="grid-column: span 2;">
+                <div class="col-span-2">
                     <div class="table-responsive">
                         <table class="data-table">
                             <thead>
@@ -243,10 +243,10 @@ new Chart(document.getElementById('rfDemandChart'), {
             data: <?= json_encode(array_column($demandPrediction['hourly_summary'], 'expected_bookings')) ?>,
             backgroundColor: <?= json_encode(array_map(function ($r) {
                 return match ($r['demand_level']) {
-                    'Peak' => '#6F4E37',
-                    'High' => '#8C6549',
-                    'Medium' => '#D49B42',
-                    default => '#DDD1C4'
+                    'Peak' => '#76543D',
+                    'High' => '#916D54',
+                    'Medium' => '#D99A42',
+                    default => '#E2D4C4'
                 };
             }, $demandPrediction['hourly_summary'])) ?>,
             borderRadius: 5
@@ -266,8 +266,8 @@ if (histHoursCanvas) {
             datasets: [{
                 label: 'Historical Paid Bookings',
                 data: <?= json_encode(array_map(fn($r) => (int)$r['cnt'], $histHours)) ?>,
-                borderColor: '#6F4E37',
-                backgroundColor: 'rgba(111, 78, 55, 0.14)',
+                borderColor: '#76543D',
+                backgroundColor: 'rgba(118, 84, 61, 0.14)',
                 fill: true,
                 tension: 0.3
             }]
@@ -285,7 +285,7 @@ new Chart(document.getElementById('histDailyChart'), {
         datasets: [{
             label: 'Paid Bookings per Day',
             data: <?= json_encode(array_map(fn($r) => (int)$r['cnt'], $histDates)) ?>,
-            backgroundColor: '#8C6549',
+            backgroundColor: '#916D54',
             borderRadius: 4
         }]
     },
@@ -300,7 +300,7 @@ new Chart(document.getElementById('kmeansChart'), {
         labels: <?= json_encode(array_keys($segmentsRes['segment_counts'])) ?>,
         datasets: [{
             data: <?= json_encode(array_values($segmentsRes['segment_counts'])) ?>,
-            backgroundColor: ['#6F4E37', '#D49B42', '#9B7658', '#C6B39F', '#C94A4A']
+            backgroundColor: ['#76543D', '#D99A42', '#39865A', '#C4B3A0', '#D9534F']
         }]
     },
     options: { responsive: true }

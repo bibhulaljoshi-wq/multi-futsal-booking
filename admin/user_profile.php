@@ -100,7 +100,7 @@ render_navbar('admin_users', '../');
                 <div><span class="text-muted">City / Area:</span> <strong><?= e(($userInfo['area'] ? $userInfo['area'] . ', ' : '') . ($userInfo['city'] ?? 'Kathmandu')) ?></strong></div>
                 <div><span class="text-muted">Registered:</span> <strong><?= date('M j, Y g:i A', strtotime($userInfo['created_at'])) ?></strong></div>
                 <div><span class="text-muted">Last Login:</span> <strong><?= !empty($userInfo['last_login']) ? date('M j, Y g:i A', strtotime($userInfo['last_login'])) : 'Never' ?></strong></div>
-                <div><span class="text-muted">Loyalty Points:</span> <span class="badge badge-success">★ <?= (int)($userInfo['loyalty_points'] ?? 0) ?></span></div>
+                <div><span class="text-muted">Loyalty Points:</span> <span class="badge badge-success"><i class="fa-solid fa-star"></i> <?= (int)($userInfo['loyalty_points'] ?? 0) ?></span></div>
             </div>
 
             <hr style="border:none; border-top:1px solid var(--border); margin:1.25rem 0;">
@@ -146,7 +146,7 @@ render_navbar('admin_users', '../');
                 </form>
             </div>
 
-            <div class="surface-card" style="border-color:#f6cdcd;">
+            <div class="surface-card surface-card-danger">
                 <h3 class="text-danger" style="margin-bottom:0.85rem;">Danger Zone: Reset Password</h3>
                 <form method="POST">
                     <?= csrf_field() ?>

@@ -44,39 +44,61 @@ render_navbar('home');
 
 <section class="hero-section">
     <div class="container hero-grid">
-        <div>
+        <div class="hero-content animate-fade-up">
             <div class="hero-eyebrow"><i class="fa-solid fa-bolt"></i> Multi-Futsal Discovery &amp; Instant FCFS Booking</div>
             <h1 class="hero-title">Discover &amp; Book <span>Top Futsal Courts</span> Near You.</h1>
             <p class="hero-desc">Compare verified indoor and artificial turf venues across Kathmandu Valley, check real-time court slots, get AI-powered recommendations, and lock your match fairly.</p>
 
             <form action="explore.php" method="GET" class="hero-search-bar">
-                <input type="text" name="q" class="form-control" placeholder="Search city, area, or futsal name..." aria-label="Search location or futsal">
-                <input type="date" name="date" class="form-control" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" aria-label="Match date">
-                <select name="time_pref" class="form-control" aria-label="Preferred time">
-                    <option value="">Any Time</option>
-                    <option value="morning">Morning (6–11 AM)</option>
-                    <option value="afternoon">Afternoon (12–4 PM)</option>
-                    <option value="evening">Evening (5–9 PM)</option>
-                </select>
-                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+                <div class="hero-field">
+                    <label for="heroSearchQ"><i class="fa-solid fa-magnifying-glass"></i> Location or Futsal</label>
+                    <input type="text" id="heroSearchQ" name="q" class="form-control" placeholder="City, area, or arena..." aria-label="Search location or futsal">
+                </div>
+                <div class="hero-field">
+                    <label for="heroSearchDate"><i class="fa-regular fa-calendar"></i> Date</label>
+                    <input type="date" id="heroSearchDate" name="date" class="form-control" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" aria-label="Match date">
+                </div>
+                <div class="hero-field">
+                    <label for="heroSearchTime"><i class="fa-regular fa-clock"></i> Time Slot</label>
+                    <select id="heroSearchTime" name="time_pref" class="form-control" aria-label="Preferred time">
+                        <option value="">Any Time</option>
+                        <option value="morning">Morning (6–11 AM)</option>
+                        <option value="afternoon">Afternoon (12–4 PM)</option>
+                        <option value="evening">Evening (5–9 PM)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary hero-search-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
             </form>
 
-            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem; align-items:center;">
+            <div class="hero-geo-bar">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="detectHomeLocation()">
                     <i class="fa-solid fa-location-crosshairs"></i> Find Nearest Futsals
                 </button>
-                <select id="fallbackAreaSelect" class="form-control" style="width:auto; padding:0.4rem 0.75rem; font-size:0.85rem;" onchange="applyFallbackArea(this)">
+                <select id="fallbackAreaSelect" class="form-control hero-area-select" onchange="applyFallbackArea(this)" aria-label="Pick fallback area">
                     <option value="">Or pick fallback area...</option>
                     <?php foreach ($areas as $ar): ?>
                         <option value="<?= e($ar['lat']) ?>,<?= e($ar['lng']) ?>"><?= e($ar['area']) ?>, <?= e($ar['city']) ?></option>
                     <?php endforeach; ?>
                 </select>
-                <span id="geoStatusText" class="text-muted" style="font-size:0.84rem;"></span>
+                <span id="geoStatusText" class="geo-status-pill" aria-live="polite"></span>
+            </div>
+
+            <div class="hero-highlights">
+                <span><i class="fa-solid fa-circle-check"></i> <?= count($allFutsals) ?> Approved Futsals</span>
+                <span><i class="fa-solid fa-circle-check"></i> Fair FCFS Slot Locking</span>
+                <span><i class="fa-solid fa-circle-check"></i> Haversine Nearest Route</span>
             </div>
         </div>
 
-        <div class="hero-media">
+        <div class="hero-media animate-fade-up">
             <img src="assets/images/hero-futsal.jpg" alt="Modern indoor artificial turf futsal pitch with goalposts and football" onerror="this.src='assets/images/fallback-futsal.jpg'">
+            <div class="hero-media-caption">
+                <div>
+                    <strong>Verified Multi-Court Arenas</strong>
+                    <small>Live slot availability across <?= count($cities) ?> city hub(s)</small>
+                </div>
+                <a href="explore.php" class="btn btn-primary btn-sm">Explore <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
         </div>
     </div>
 </section>
@@ -222,9 +244,9 @@ render_navbar('home');
 
         <div class="grid grid-3" style="margin-bottom:1.5rem;">
             <?php foreach ($cities as $c): ?>
-                <a href="explore.php?city=<?= urlencode($c['city']) ?>" class="surface-card" style="display:flex; justify-content:space-between; align-items:center;">
+                <a href="explore.php?city=<?= urlencode($c['city']) ?>" class="surface-card surface-card-link">
                     <div>
-                        <h3 style="font-size:1.1rem;"><i class="fa-solid fa-location-dot" style="color:var(--primary);"></i> <?= e($c['city']) ?></h3>
+                        <h3 style="font-size:1.08rem;"><i class="fa-solid fa-location-dot text-primary"></i> <?= e($c['city']) ?></h3>
                         <span class="text-muted" style="font-size:0.86rem;"><?= (int)$c['venue_count'] ?> Verified Futsal(s)</span>
                     </div>
                     <i class="fa-solid fa-chevron-right text-muted"></i>
@@ -245,22 +267,34 @@ render_navbar('home');
             <div>
                 <h2 class="section-title" style="margin-bottom:0.75rem;">How It Works</h2>
                 <p class="text-muted" style="margin-bottom:1.5rem;">Book any futsal court in four transparent steps backed by database-enforced FCFS allocation.</p>
-                <div class="grid" style="gap:1rem;">
-                    <div class="surface-card" style="padding:1rem;"><strong>1. Discover Nearby Venues</strong><p class="text-muted" style="font-size:0.88rem;">Use geolocation or area search to sort arenas by Haversine distance and facilities.</p></div>
-                    <div class="surface-card" style="padding:1rem;"><strong>2. Compare Courts &amp; Live Slots</strong><p class="text-muted" style="font-size:0.88rem;">Pick a specific 5v5, 6v6, or 7v7 court and see real-time available, held, or booked hours.</p></div>
-                    <div class="surface-card" style="padding:1rem;"><strong>3. Fair FCFS Reservation Hold</strong><p class="text-muted" style="font-size:0.88rem;">The earliest confirmed request locks the slot with a 10-minute payment window—zero double bookings.</p></div>
-                    <div class="surface-card" style="padding:1rem;"><strong>4. Pay &amp; Earn Loyalty Rewards</strong><p class="text-muted" style="font-size:0.88rem;">Complete payment via eSewa or quick checkout and earn 100 points per match toward 50% reward coupons.</p></div>
+                <div class="grid" style="gap:0.9rem;">
+                    <div class="surface-card step-card">
+                        <span class="step-num">1</span>
+                        <div><strong>Discover Nearby Venues</strong><p class="text-muted" style="font-size:0.88rem;">Use geolocation or area search to sort arenas by Haversine distance and facilities.</p></div>
+                    </div>
+                    <div class="surface-card step-card">
+                        <span class="step-num">2</span>
+                        <div><strong>Compare Courts &amp; Live Slots</strong><p class="text-muted" style="font-size:0.88rem;">Pick a specific 5v5, 6v6, or 7v7 court and see real-time available, held, or booked hours.</p></div>
+                    </div>
+                    <div class="surface-card step-card">
+                        <span class="step-num">3</span>
+                        <div><strong>Fair FCFS Reservation Hold</strong><p class="text-muted" style="font-size:0.88rem;">The earliest confirmed request locks the slot with a 10-minute payment window—zero double bookings.</p></div>
+                    </div>
+                    <div class="surface-card step-card">
+                        <span class="step-num">4</span>
+                        <div><strong>Pay &amp; Earn Loyalty Rewards</strong><p class="text-muted" style="font-size:0.88rem;">Complete payment via eSewa or quick checkout and earn 100 points per match toward 50% reward coupons.</p></div>
+                    </div>
                 </div>
             </div>
             <div>
-                <img src="assets/images/futsals/match-action.jpg" alt="Players competing in an energetic 5v5 futsal match" class="gallery-img" style="aspect-ratio:4/3; border-radius:var(--radius-lg);" onerror="this.src='assets/images/fallback-futsal.jpg'">
+                <img src="assets/images/futsals/match-action.jpg" alt="Players competing in an energetic 5v5 futsal match" class="gallery-img" style="aspect-ratio:4/3; border-radius:var(--radius-xl);" onerror="this.src='assets/images/fallback-futsal.jpg'">
                 <div class="grid grid-2" style="margin-top:1rem; gap:1rem;">
-                    <div class="surface-card" style="padding:1rem;">
-                        <h4 style="color:var(--primary);"><i class="fa-solid fa-shield-check"></i> Zero Double Bookings</h4>
+                    <div class="surface-card" style="padding:1.05rem;">
+                        <h4 class="text-primary"><i class="fa-solid fa-shield-halved"></i> Zero Double Bookings</h4>
                         <p class="text-muted" style="font-size:0.85rem;">MySQL transactions, row locks, and unique slot constraints protect every kick-off.</p>
                     </div>
-                    <div class="surface-card" style="padding:1rem;">
-                        <h4 style="color:var(--primary);"><i class="fa-solid fa-robot"></i> AI Smart Assistant</h4>
+                    <div class="surface-card" style="padding:1.05rem;">
+                        <h4 class="text-primary"><i class="fa-solid fa-robot"></i> AI Smart Assistant</h4>
                         <p class="text-muted" style="font-size:0.85rem;">Ask our assistant for cheapest courts, Saturday evening slots, or nearby turf.</p>
                     </div>
                 </div>
@@ -317,9 +351,9 @@ HOME_VENUES.forEach(v => {
             <img src="${v.cover}" alt="${v.name}" style="width:100%;height:95px;object-fit:cover;border-radius:6px;margin-bottom:6px;">
             <strong>${v.name}</strong><br>
             <small>${v.area}, ${v.city}</small><br>
-            <strong style="color:#6F4E37;">From Rs. ${v.min_price}/hr</strong> (${v.court_count} courts)<br>
+            <strong style="color:#76543D;">From Rs. ${v.min_price}/hr</strong> (${v.court_count} courts)<br>
             <div style="margin-top:6px;display:flex;gap:6px;">
-                <a href="futsal_details.php?id=${v.id}" style="color:#6F4E37;font-weight:700;">Details</a> &bull;
+                <a href="futsal_details.php?id=${v.id}" style="color:#76543D;font-weight:700;">Details</a> &bull;
                 <a href="https://www.google.com/maps/dir/?api=1&destination=${v.lat},${v.lng}" target="_blank">Navigate</a>
             </div>
         </div>

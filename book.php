@@ -66,7 +66,7 @@ $holdMinutes = (int)get_setting($pdo, 'pending_hold_minutes', env('PENDING_BOOKI
 render_head('Book a Futsal Court');
 render_navbar('book');
 ?>
-<main class="container" style="padding-bottom:3rem;">
+<main class="container page-main">
     <div class="page-header">
         <div>
             <h1>Book a Futsal Court</h1>
@@ -81,7 +81,7 @@ render_navbar('book');
     <?php endif; ?>
 
     <div class="grid grid-3" style="align-items:start;">
-        <div class="surface-card" style="grid-column: span 2;">
+        <div class="surface-card col-span-2">
             <form method="POST" id="bookingForm">
                 <?= csrf_field() ?>
                 <div class="grid grid-2" style="gap:1rem;">
@@ -149,13 +149,13 @@ render_navbar('book');
         <aside class="surface-card">
             <h3 style="margin-bottom:0.75rem;">Booking &amp; Pricing Summary</h3>
             <p class="text-muted" style="font-size:0.88rem; margin-bottom:1rem;">Rates adjust automatically for court base rate, weekend matches, and evening peak hours.</p>
-            <div style="background:var(--background); border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="summary-box">
                 <div style="display:flex; justify-content:space-between;"><span class="text-muted">Court</span><strong id="sumCourt">-</strong></div>
                 <div style="display:flex; justify-content:space-between;"><span class="text-muted">Selected Time</span><strong id="sumTime">-</strong></div>
                 <div style="display:flex; justify-content:space-between;"><span class="text-muted">Rate / Hour</span><strong id="sumRate">Rs. 0</strong></div>
                 <div style="display:flex; justify-content:space-between;"><span class="text-muted">Pricing Tier</span><span id="sumConditions" class="badge badge-neutral">-</span></div>
-                <hr style="border:none; border-top:1px dashed var(--border);">
-                <div style="display:flex; justify-content:space-between; font-size:1.15rem;"><strong>Total</strong><strong style="color:var(--primary);" id="sumTotal">Rs. 0.00</strong></div>
+                <hr class="divider-dashed">
+                <div style="display:flex; justify-content:space-between; font-size:1.15rem;"><strong>Total</strong><strong class="text-primary" id="sumTotal">Rs. 0.00</strong></div>
             </div>
             <div class="alert alert-warning" style="margin-top:1rem; margin-bottom:0; font-size:0.84rem;">
                 <i class="fa-solid fa-shield-halved"></i>
