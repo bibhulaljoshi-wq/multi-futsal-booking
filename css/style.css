@@ -961,7 +961,8 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.6rem;
 }
 
 .price-tag strong {
@@ -1854,6 +1855,17 @@ img {
     .form-control.hero-area-select {
         width: 100%;
         max-width: none;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .hero-media-caption {
+        padding: 0.55rem 0.75rem;
+        left: 0.65rem;
+        right: 0.65rem;
+        bottom: 0.65rem;
     }
 }
 
